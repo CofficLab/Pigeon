@@ -1,0 +1,513 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		240EF4A1800F27D5BB426393 /* PigeonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */; };
+		258B8E2FA4A2749ABD7F5F60 /* MailKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5BABDF00B8ED067921CE7A4E /* MailKit */; };
+		4B4BDCEB31F99732A8DEA65D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A77ACCD83710B7EF97D506A /* Assets.xcassets */; };
+		71C24FDBCC31FF1D0FB64E0B /* PigeonKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0CD0CFDED3B8641D511692ED /* PigeonKit */; };
+		71E0377E2117E323E8364FB9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A77ACCD83710B7EF97D506A /* Assets.xcassets */; };
+		7432F58C3537594185061AFB /* PigeonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */; };
+		951518039C0EAF5DDF3D87E5 /* PigeonKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8032C3CDDFF6499FD21A54F7 /* PigeonKit */; };
+		9547280B9450B3A9AA2B56AC /* MailKit in Frameworks */ = {isa = PBXBuildFile; productRef = F67CDB1AD9B03A942B7B24F5 /* MailKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		46C28E018820DA497F47E55E /* PigeonKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PigeonKit; path = packages/PigeonKit; sourceTree = SOURCE_ROOT; };
+		757BB76F1BFCC310F5FFCA24 /* MailKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MailKit; path = packages/MailKit; sourceTree = SOURCE_ROOT; };
+		7A77ACCD83710B7EF97D506A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		952B209FBB79A88BC24D12FF /* Pigeon.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9DB83EFC879F17D146DF18DE /* Pigeon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PigeonApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		96EA32EB538E25C915214CAF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				951518039C0EAF5DDF3D87E5 /* PigeonKit in Frameworks */,
+				258B8E2FA4A2749ABD7F5F60 /* MailKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B8A4A84173DC6E075EF5C38C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71C24FDBCC31FF1D0FB64E0B /* PigeonKit in Frameworks */,
+				9547280B9450B3A9AA2B56AC /* MailKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0C2BA4CCD7781CAF2B7404E1 /* Pigeon */ = {
+			isa = PBXGroup;
+			children = (
+				B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */,
+			);
+			path = Pigeon;
+			sourceTree = "<group>";
+		};
+		4DC2ACE79A047374167703B0 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				757BB76F1BFCC310F5FFCA24 /* MailKit */,
+				46C28E018820DA497F47E55E /* PigeonKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		6FEE205A4331BE51CE46A416 = {
+			isa = PBXGroup;
+			children = (
+				4DC2ACE79A047374167703B0 /* Packages */,
+				BCE596A885B61A72FDF9F0EB /* Pigeon */,
+				D319ED882B32086007A04564 /* Sources */,
+				BD2D1E1FFBAFD7976913F47B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BCE596A885B61A72FDF9F0EB /* Pigeon */ = {
+			isa = PBXGroup;
+			children = (
+				7A77ACCD83710B7EF97D506A /* Assets.xcassets */,
+			);
+			path = Pigeon;
+			sourceTree = "<group>";
+		};
+		BD2D1E1FFBAFD7976913F47B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				952B209FBB79A88BC24D12FF /* Pigeon.app */,
+				9DB83EFC879F17D146DF18DE /* Pigeon.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D319ED882B32086007A04564 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0C2BA4CCD7781CAF2B7404E1 /* Pigeon */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		50CB5E7C5C71E2A10476053B /* Pigeon_macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 99FB29BEFACF76B16A4DA2EA /* Build configuration list for PBXNativeTarget "Pigeon_macOS" */;
+			buildPhases = (
+				B1C69A0C5DB679C26DC07DA9 /* Sources */,
+				14E7F222A2247A3D5D817519 /* Resources */,
+				B8A4A84173DC6E075EF5C38C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Pigeon_macOS;
+			packageProductDependencies = (
+				0CD0CFDED3B8641D511692ED /* PigeonKit */,
+				F67CDB1AD9B03A942B7B24F5 /* MailKit */,
+			);
+			productName = Pigeon_macOS;
+			productReference = 9DB83EFC879F17D146DF18DE /* Pigeon.app */;
+			productType = "com.apple.product-type.application";
+		};
+		89B56D3224352168C0776265 /* Pigeon_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAF2A9D29343ECA0BDEA0618 /* Build configuration list for PBXNativeTarget "Pigeon_iOS" */;
+			buildPhases = (
+				24C4C6CBC84FF5BFD57DEC4F /* Sources */,
+				2EFA16EB46A7181AD39AB193 /* Resources */,
+				96EA32EB538E25C915214CAF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Pigeon_iOS;
+			packageProductDependencies = (
+				8032C3CDDFF6499FD21A54F7 /* PigeonKit */,
+				5BABDF00B8ED067921CE7A4E /* MailKit */,
+			);
+			productName = Pigeon_iOS;
+			productReference = 952B209FBB79A88BC24D12FF /* Pigeon.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FB33E146A411BE1FA94BE97B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					50CB5E7C5C71E2A10476053B = {
+						ProvisioningStyle = Automatic;
+					};
+					89B56D3224352168C0776265 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D3217C6B8CC9D80E4FC7151D /* Build configuration list for PBXProject "Pigeon" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6FEE205A4331BE51CE46A416;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E414BE39086D36A259B6A7F6 /* XCRemoteSwiftPackageReference "LumiKitKeychain" */,
+				B5BDD2662AB05E5CEB649C31 /* XCRemoteSwiftPackageReference "LumiUI" */,
+				7A025C09EF09F6B9AF9EC323 /* XCLocalSwiftPackageReference "packages/MailKit" */,
+				CCED6CBC096151137CB4E29F /* XCLocalSwiftPackageReference "packages/PigeonKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BD2D1E1FFBAFD7976913F47B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				89B56D3224352168C0776265 /* Pigeon_iOS */,
+				50CB5E7C5C71E2A10476053B /* Pigeon_macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14E7F222A2247A3D5D817519 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B4BDCEB31F99732A8DEA65D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2EFA16EB46A7181AD39AB193 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71E0377E2117E323E8364FB9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		24C4C6CBC84FF5BFD57DEC4F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				240EF4A1800F27D5BB426393 /* PigeonApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1C69A0C5DB679C26DC07DA9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7432F58C3537594185061AFB /* PigeonApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F39C8CF59EBCBEC923AC540 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Pigeon/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
+				PRODUCT_NAME = Pigeon;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		269DF172FE9560F889395AA4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Pigeon/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
+				PRODUCT_NAME = Pigeon;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2836ECCBDB118FD876C86561 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		374CB9655C90C5DE5DBC7EEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Pigeon/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
+				PRODUCT_NAME = Pigeon;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		AD408CB6105F7B77E1DA0704 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Pigeon/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
+				PRODUCT_NAME = Pigeon;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		CB7FF6BD43EA25DE8A9A794D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		99FB29BEFACF76B16A4DA2EA /* Build configuration list for PBXNativeTarget "Pigeon_macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD408CB6105F7B77E1DA0704 /* Debug */,
+				374CB9655C90C5DE5DBC7EEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D3217C6B8CC9D80E4FC7151D /* Build configuration list for PBXProject "Pigeon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB7FF6BD43EA25DE8A9A794D /* Debug */,
+				2836ECCBDB118FD876C86561 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FAF2A9D29343ECA0BDEA0618 /* Build configuration list for PBXNativeTarget "Pigeon_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				269DF172FE9560F889395AA4 /* Debug */,
+				0F39C8CF59EBCBEC923AC540 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7A025C09EF09F6B9AF9EC323 /* XCLocalSwiftPackageReference "packages/MailKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = packages/MailKit;
+		};
+		CCED6CBC096151137CB4E29F /* XCLocalSwiftPackageReference "packages/PigeonKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = packages/PigeonKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B5BDD2662AB05E5CEB649C31 /* XCRemoteSwiftPackageReference "LumiUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lumi-softworks/LumiUI.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.18.1;
+			};
+		};
+		E414BE39086D36A259B6A7F6 /* XCRemoteSwiftPackageReference "LumiKitKeychain" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lumi-softworks/LumiKitKeychain.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0CD0CFDED3B8641D511692ED /* PigeonKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonKit;
+		};
+		5BABDF00B8ED067921CE7A4E /* MailKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MailKit;
+		};
+		8032C3CDDFF6499FD21A54F7 /* PigeonKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonKit;
+		};
+		F67CDB1AD9B03A942B7B24F5 /* MailKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MailKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = FB33E146A411BE1FA94BE97B /* Project object */;
+}

@@ -1,0 +1,24 @@
+{
+  "originHash" : "9aed9c647522b226b2ab48b87b1e73bd5c81c176d17c2099cff55facabf34c8b",
+  "pins" : [
+    {
+      "identity" : "lumikitkeychain",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiKitKeychain.git",
+      "state" : {
+        "revision" : "a30b264c1561c7fd755939b2148f7058c1f2b3d6",
+        "version" : "1.0.2"
+      }
+    },
+    {
+      "identity" : "lumiui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lumi-softworks/LumiUI.git",
+      "state" : {
+        "revision" : "f06ae8927628b2887109a92be7159fe7c7e78b1d",
+        "version" : "1.22.0"
+      }
+    }
+  ],
+  "version" : 3
+}
