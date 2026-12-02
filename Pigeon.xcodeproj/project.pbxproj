@@ -7,44 +7,36 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		01C8D2997F0C743D41687E9C /* ProviderUninstall in Frameworks */ = {isa = PBXBuildFile; productRef = F63E0E635EDC7A2B5C031CC3 /* ProviderUninstall */; };
+		01733E5BD907C9C6D083AC91 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 618EF74004CB09AEEF5E0524 /* UpdateController.swift */; };
 		04F799E1C8251D2EAFAA2364 /* ProviderContentView in Frameworks */ = {isa = PBXBuildFile; productRef = BB79F91E1A876012B46C4390 /* ProviderContentView */; };
-		0783A5FE7169B96F1D4575D7 /* ProviderSettingView in Frameworks */ = {isa = PBXBuildFile; productRef = 1D678C539CF05F8956F98D10 /* ProviderSettingView */; };
 		12989A7AD14A725734732FE9 /* PluginAbout in Frameworks */ = {isa = PBXBuildFile; productRef = 85D731CF938C796EE589468E /* PluginAbout */; };
 		149B2FEE4ECC4E8A1650E92C /* ProviderToolbar in Frameworks */ = {isa = PBXBuildFile; productRef = D817E72E1EE08696953788FE /* ProviderToolbar */; };
 		1C96107A3F9AED0DBED1C6EF /* PluginSettingView in Frameworks */ = {isa = PBXBuildFile; productRef = AFBC2430A2ED2EE7ECD72A54 /* PluginSettingView */; };
-		1CF847800FC2ABF63307960D /* WorkbenchRootView in Frameworks */ = {isa = PBXBuildFile; productRef = 65CA9223A591A515AE069E7B /* WorkbenchRootView */; };
 		240EF4A1800F27D5BB426393 /* PigeonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */; };
 		2574E42E0F83967CB9716F92 /* ProviderSettingView in Frameworks */ = {isa = PBXBuildFile; productRef = 33B7A808BA2B4F2A1B3C7E50 /* ProviderSettingView */; };
 		258B8E2FA4A2749ABD7F5F60 /* MailKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5BABDF00B8ED067921CE7A4E /* MailKit */; };
 		3246A77D1A532718BCDF1F17 /* PigeonHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84537A7D28E774E0CFDF6A2 /* PigeonHost.swift */; };
 		4B4BDCEB31F99732A8DEA65D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A77ACCD83710B7EF97D506A /* Assets.xcassets */; };
-		4B5B8E3C31602C506BD67D2C /* LumiFactory in Frameworks */ = {isa = PBXBuildFile; productRef = 14C8717C494E537C9AAA79D9 /* LumiFactory */; };
 		4FB64A0CF343B7C1347ABA24 /* ProviderUninstall in Frameworks */ = {isa = PBXBuildFile; productRef = 2BB8F721116E51AAEA652B9A /* ProviderUninstall */; };
 		5896614C71B4AF775ECE529D /* PigeonHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84537A7D28E774E0CFDF6A2 /* PigeonHost.swift */; };
-		6C588E655382D2C8967BBA93 /* PluginAbout in Frameworks */ = {isa = PBXBuildFile; productRef = 68FBEC2A0408ABDD1277DAAF /* PluginAbout */; };
+		6DE3B11C81B53D31CE07E1E3 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 618EF74004CB09AEEF5E0524 /* UpdateController.swift */; };
 		70A9C2C41C3B3C7A78598C7A /* WorkbenchRootView in Frameworks */ = {isa = PBXBuildFile; productRef = E168A2A50CFCAFBCA8957D0E /* WorkbenchRootView */; };
 		71C24FDBCC31FF1D0FB64E0B /* PigeonKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0CD0CFDED3B8641D511692ED /* PigeonKit */; };
 		71E0377E2117E323E8364FB9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A77ACCD83710B7EF97D506A /* Assets.xcassets */; };
 		7432F58C3537594185061AFB /* PigeonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */; };
+		8F7CE79BA775EEFCCB3DE7EF /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F2FB2AF3E5425D50684B5C6F /* Sparkle */; };
 		951518039C0EAF5DDF3D87E5 /* PigeonKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8032C3CDDFF6499FD21A54F7 /* PigeonKit */; };
 		9547280B9450B3A9AA2B56AC /* MailKit in Frameworks */ = {isa = PBXBuildFile; productRef = F67CDB1AD9B03A942B7B24F5 /* MailKit */; };
-		9655B22A0485D226595F2949 /* PluginSettingGeneral in Frameworks */ = {isa = PBXBuildFile; productRef = 226A3189B28A1A17DCF1D368 /* PluginSettingGeneral */; };
 		9C5A7C1379B8F376EB94C71A /* KernelCore in Frameworks */ = {isa = PBXBuildFile; productRef = FB8966B041BA9A9222115760 /* KernelCore */; };
-		A55B65B7B3D2185AF1310405 /* KernelCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7463A3D717A14316BC9050A9 /* KernelCore */; };
-		A8E17C5D9ECB8C4DE8FC8537 /* PluginThemePack in Frameworks */ = {isa = PBXBuildFile; productRef = 3D39AA44254FDD4707EFFF17 /* PluginThemePack */; };
-		B1DE72DAF2F2BBFE952E7331 /* PluginSettingView in Frameworks */ = {isa = PBXBuildFile; productRef = 75D229A99E6D809DAD0BCEC9 /* PluginSettingView */; };
-		B5ACC7FD50A816AC983D073A /* ProviderToolbar in Frameworks */ = {isa = PBXBuildFile; productRef = 2039BF1AEF70AF439BA6EA55 /* ProviderToolbar */; };
 		B6CA36DDA1841DCF3BD6C237 /* LumiFactory in Frameworks */ = {isa = PBXBuildFile; productRef = 8FC2BA709936AD774BA6199F /* LumiFactory */; };
-		BB6B72453C59232594FE006E /* ProviderContentView in Frameworks */ = {isa = PBXBuildFile; productRef = D610266659821CE5B0F73483 /* ProviderContentView */; };
 		BD890EC0309E7C18F5176706 /* PluginSettingGeneral in Frameworks */ = {isa = PBXBuildFile; productRef = D1FD4E0C1745B85885832D4E /* PluginSettingGeneral */; };
 		D611E3E3B0EDEB7BB2DD7E9E /* PluginPluginManager in Frameworks */ = {isa = PBXBuildFile; productRef = 80026EDFE8001CA6600AE139 /* PluginPluginManager */; };
-		DB355FF649E189C79BE46527 /* PluginPluginManager in Frameworks */ = {isa = PBXBuildFile; productRef = BEB650C53BA3B55A060CD58A /* PluginPluginManager */; };
 		DCC3C3B05FC44AD413F082B5 /* PluginThemePack in Frameworks */ = {isa = PBXBuildFile; productRef = 751C3D33929F0721354860D9 /* PluginThemePack */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		46C28E018820DA497F47E55E /* PigeonKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PigeonKit; path = packages/PigeonKit; sourceTree = SOURCE_ROOT; };
+		618EF74004CB09AEEF5E0524 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
 		757BB76F1BFCC310F5FFCA24 /* MailKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MailKit; path = packages/MailKit; sourceTree = SOURCE_ROOT; };
 		7A77ACCD83710B7EF97D506A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		952B209FBB79A88BC24D12FF /* Pigeon.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -60,18 +52,6 @@
 			files = (
 				951518039C0EAF5DDF3D87E5 /* PigeonKit in Frameworks */,
 				258B8E2FA4A2749ABD7F5F60 /* MailKit in Frameworks */,
-				4B5B8E3C31602C506BD67D2C /* LumiFactory in Frameworks */,
-				A55B65B7B3D2185AF1310405 /* KernelCore in Frameworks */,
-				BB6B72453C59232594FE006E /* ProviderContentView in Frameworks */,
-				B5ACC7FD50A816AC983D073A /* ProviderToolbar in Frameworks */,
-				01C8D2997F0C743D41687E9C /* ProviderUninstall in Frameworks */,
-				0783A5FE7169B96F1D4575D7 /* ProviderSettingView in Frameworks */,
-				1CF847800FC2ABF63307960D /* WorkbenchRootView in Frameworks */,
-				B1DE72DAF2F2BBFE952E7331 /* PluginSettingView in Frameworks */,
-				9655B22A0485D226595F2949 /* PluginSettingGeneral in Frameworks */,
-				6C588E655382D2C8967BBA93 /* PluginAbout in Frameworks */,
-				A8E17C5D9ECB8C4DE8FC8537 /* PluginThemePack in Frameworks */,
-				DB355FF649E189C79BE46527 /* PluginPluginManager in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -93,6 +73,7 @@
 				12989A7AD14A725734732FE9 /* PluginAbout in Frameworks */,
 				DCC3C3B05FC44AD413F082B5 /* PluginThemePack in Frameworks */,
 				D611E3E3B0EDEB7BB2DD7E9E /* PluginPluginManager in Frameworks */,
+				8F7CE79BA775EEFCCB3DE7EF /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,6 +85,7 @@
 			children = (
 				B73E7BBC0E881FE16B80A431 /* PigeonApp.swift */,
 				D84537A7D28E774E0CFDF6A2 /* PigeonHost.swift */,
+				618EF74004CB09AEEF5E0524 /* UpdateController.swift */,
 			);
 			path = Pigeon;
 			sourceTree = "<group>";
@@ -183,6 +165,7 @@
 				85D731CF938C796EE589468E /* PluginAbout */,
 				751C3D33929F0721354860D9 /* PluginThemePack */,
 				80026EDFE8001CA6600AE139 /* PluginPluginManager */,
+				F2FB2AF3E5425D50684B5C6F /* Sparkle */,
 			);
 			productName = Pigeon_macOS;
 			productReference = 9DB83EFC879F17D146DF18DE /* Pigeon.app */;
@@ -204,18 +187,6 @@
 			packageProductDependencies = (
 				8032C3CDDFF6499FD21A54F7 /* PigeonKit */,
 				5BABDF00B8ED067921CE7A4E /* MailKit */,
-				14C8717C494E537C9AAA79D9 /* LumiFactory */,
-				7463A3D717A14316BC9050A9 /* KernelCore */,
-				D610266659821CE5B0F73483 /* ProviderContentView */,
-				2039BF1AEF70AF439BA6EA55 /* ProviderToolbar */,
-				F63E0E635EDC7A2B5C031CC3 /* ProviderUninstall */,
-				1D678C539CF05F8956F98D10 /* ProviderSettingView */,
-				65CA9223A591A515AE069E7B /* WorkbenchRootView */,
-				75D229A99E6D809DAD0BCEC9 /* PluginSettingView */,
-				226A3189B28A1A17DCF1D368 /* PluginSettingGeneral */,
-				68FBEC2A0408ABDD1277DAAF /* PluginAbout */,
-				3D39AA44254FDD4707EFFF17 /* PluginThemePack */,
-				BEB650C53BA3B55A060CD58A /* PluginPluginManager */,
 			);
 			productName = Pigeon_iOS;
 			productReference = 952B209FBB79A88BC24D12FF /* Pigeon.app */;
@@ -228,7 +199,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					50CB5E7C5C71E2A10476053B = {
 						ProvisioningStyle = Automatic;
@@ -258,6 +229,7 @@
 				7E6ED858CDFAB0733F1D5A4A /* XCRemoteSwiftPackageReference "LumiPluginThemePack" */,
 				64E089B2F5145D320FF1DE09 /* XCRemoteSwiftPackageReference "LumiProviders" */,
 				B10E322045E707D32392A5A5 /* XCRemoteSwiftPackageReference "LumiSettings" */,
+				97E951C0D3551E000E3810AF /* XCRemoteSwiftPackageReference "Sparkle" */,
 				7A025C09EF09F6B9AF9EC323 /* XCLocalSwiftPackageReference "packages/MailKit" */,
 				CCED6CBC096151137CB4E29F /* XCLocalSwiftPackageReference "packages/PigeonKit" */,
 			);
@@ -298,6 +270,7 @@
 			files = (
 				240EF4A1800F27D5BB426393 /* PigeonApp.swift in Sources */,
 				3246A77D1A532718BCDF1F17 /* PigeonHost.swift in Sources */,
+				6DE3B11C81B53D31CE07E1E3 /* UpdateController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -307,6 +280,7 @@
 			files = (
 				7432F58C3537594185061AFB /* PigeonApp.swift in Sources */,
 				5896614C71B4AF775ECE529D /* PigeonHost.swift in Sources */,
+				01733E5BD907C9C6D083AC91 /* UpdateController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -319,14 +293,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Pigeon/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.2;
+				MARKETING_VERSION = 0.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
 				PRODUCT_NAME = Pigeon;
 				SDKROOT = iphoneos;
@@ -340,14 +314,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Pigeon/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.2;
+				MARKETING_VERSION = 0.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
 				PRODUCT_NAME = Pigeon;
 				SDKROOT = iphoneos;
@@ -417,14 +391,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Pigeon/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.2;
+				MARKETING_VERSION = 0.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
 				PRODUCT_NAME = Pigeon;
 				SDKROOT = macosx;
@@ -437,14 +411,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Pigeon/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.2;
+				MARKETING_VERSION = 0.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coffic.pigeon;
 				PRODUCT_NAME = Pigeon;
 				SDKROOT = macosx;
@@ -598,6 +572,14 @@
 				minimumVersion = 1.4.0;
 			};
 		};
+		97E951C0D3551E000E3810AF /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
 		9E6220DD966D66F2490EAC0D /* XCRemoteSwiftPackageReference "LumiPluginPluginManager" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/lumi-softworks/LumiPluginPluginManager.git";
@@ -645,26 +627,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = PigeonKit;
 		};
-		14C8717C494E537C9AAA79D9 /* LumiFactory */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9F10D763827ADF22415D8A57 /* XCRemoteSwiftPackageReference "LumiFactory" */;
-			productName = LumiFactory;
-		};
-		1D678C539CF05F8956F98D10 /* ProviderSettingView */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = B10E322045E707D32392A5A5 /* XCRemoteSwiftPackageReference "LumiSettings" */;
-			productName = ProviderSettingView;
-		};
-		2039BF1AEF70AF439BA6EA55 /* ProviderToolbar */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 64E089B2F5145D320FF1DE09 /* XCRemoteSwiftPackageReference "LumiProviders" */;
-			productName = ProviderToolbar;
-		};
-		226A3189B28A1A17DCF1D368 /* PluginSettingGeneral */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 8073FE9776385BAAEA2E708F /* XCRemoteSwiftPackageReference "LumiPluginSettingGeneral" */;
-			productName = PluginSettingGeneral;
-		};
 		2BB8F721116E51AAEA652B9A /* ProviderUninstall */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 64E089B2F5145D320FF1DE09 /* XCRemoteSwiftPackageReference "LumiProviders" */;
@@ -675,39 +637,14 @@
 			package = B10E322045E707D32392A5A5 /* XCRemoteSwiftPackageReference "LumiSettings" */;
 			productName = ProviderSettingView;
 		};
-		3D39AA44254FDD4707EFFF17 /* PluginThemePack */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7E6ED858CDFAB0733F1D5A4A /* XCRemoteSwiftPackageReference "LumiPluginThemePack" */;
-			productName = PluginThemePack;
-		};
 		5BABDF00B8ED067921CE7A4E /* MailKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MailKit;
-		};
-		65CA9223A591A515AE069E7B /* WorkbenchRootView */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CAD82562A7E7931BDA95BB7C /* XCRemoteSwiftPackageReference "LumiPluginRootView" */;
-			productName = WorkbenchRootView;
-		};
-		68FBEC2A0408ABDD1277DAAF /* PluginAbout */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 394DCAC48BB8430848FCF2F4 /* XCRemoteSwiftPackageReference "LumiPluginAbout" */;
-			productName = PluginAbout;
-		};
-		7463A3D717A14316BC9050A9 /* KernelCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7CA77C323D5FCD80AA734049 /* XCRemoteSwiftPackageReference "LumiKernel" */;
-			productName = KernelCore;
 		};
 		751C3D33929F0721354860D9 /* PluginThemePack */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 7E6ED858CDFAB0733F1D5A4A /* XCRemoteSwiftPackageReference "LumiPluginThemePack" */;
 			productName = PluginThemePack;
-		};
-		75D229A99E6D809DAD0BCEC9 /* PluginSettingView */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C8E731C3B81C186430F7C48E /* XCRemoteSwiftPackageReference "LumiPluginSettingView" */;
-			productName = PluginSettingView;
 		};
 		80026EDFE8001CA6600AE139 /* PluginPluginManager */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -738,20 +675,10 @@
 			package = 64E089B2F5145D320FF1DE09 /* XCRemoteSwiftPackageReference "LumiProviders" */;
 			productName = ProviderContentView;
 		};
-		BEB650C53BA3B55A060CD58A /* PluginPluginManager */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9E6220DD966D66F2490EAC0D /* XCRemoteSwiftPackageReference "LumiPluginPluginManager" */;
-			productName = PluginPluginManager;
-		};
 		D1FD4E0C1745B85885832D4E /* PluginSettingGeneral */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 8073FE9776385BAAEA2E708F /* XCRemoteSwiftPackageReference "LumiPluginSettingGeneral" */;
 			productName = PluginSettingGeneral;
-		};
-		D610266659821CE5B0F73483 /* ProviderContentView */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 64E089B2F5145D320FF1DE09 /* XCRemoteSwiftPackageReference "LumiProviders" */;
-			productName = ProviderContentView;
 		};
 		D817E72E1EE08696953788FE /* ProviderToolbar */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -763,10 +690,10 @@
 			package = CAD82562A7E7931BDA95BB7C /* XCRemoteSwiftPackageReference "LumiPluginRootView" */;
 			productName = WorkbenchRootView;
 		};
-		F63E0E635EDC7A2B5C031CC3 /* ProviderUninstall */ = {
+		F2FB2AF3E5425D50684B5C6F /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 64E089B2F5145D320FF1DE09 /* XCRemoteSwiftPackageReference "LumiProviders" */;
-			productName = ProviderUninstall;
+			package = 97E951C0D3551E000E3810AF /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 		F67CDB1AD9B03A942B7B24F5 /* MailKit */ = {
 			isa = XCSwiftPackageProductDependency;

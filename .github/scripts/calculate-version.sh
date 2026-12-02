@@ -21,7 +21,7 @@ if [ ! -f project.yml ]; then
   exit 1
 fi
 
-PROJECT_VERSION=$(grep -m1 'MARKETING_VERSION' project.yml | sed 's/.*MARKETING_VERSION: *"\([^"]*\)".*/\1/' | xargs)
+PROJECT_VERSION=$(grep -m1 -E '^[[:space:]]*MARKETING_VERSION:' project.yml | sed 's/.*MARKETING_VERSION: *"\([^"]*\)".*/\1/' | xargs)
 
 LAST_VERSION=$(printf '%s\n%s\n' "$GIT_TAG" "$PROJECT_VERSION" | sort -V | tail -n1)
 

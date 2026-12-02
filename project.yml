@@ -42,6 +42,10 @@ packages:
   LumiPluginPluginManager:
     url: https://github.com/lumi-softworks/LumiPluginPluginManager.git
     from: 1.8.0
+  # GitHub 分发 + Sparkle 自动更新（与 Lumi / 兄弟 App 同一套发布体系）。
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.10.1
 
 settings:
   base:
@@ -60,39 +64,65 @@ targets:
         product: PigeonKit
       - package: MailKit
         product: MailKit
+      # 内核壳与共享插件只服务 macOS 宿主；iOS 壳尚未迁移，不链接这些依赖，
+      # 避免为 iOS 编译仅 macOS 可用的模块。
       - package: LumiFactory
         product: LumiFactory
+        platforms: [macOS]
       - package: LumiKernel
         product: KernelCore
+        platforms: [macOS]
       - package: LumiProviders
         product: ProviderContentView
+        platforms: [macOS]
       - package: LumiProviders
         product: ProviderToolbar
+        platforms: [macOS]
       - package: LumiProviders
         product: ProviderUninstall
+        platforms: [macOS]
       - package: LumiSettings
         product: ProviderSettingView
+        platforms: [macOS]
       - package: LumiPluginRootView
         product: WorkbenchRootView
+        platforms: [macOS]
       - package: LumiPluginSettingView
         product: PluginSettingView
+        platforms: [macOS]
       - package: LumiPluginSettingGeneral
         product: PluginSettingGeneral
+        platforms: [macOS]
       - package: LumiPluginAbout
         product: PluginAbout
+        platforms: [macOS]
       - package: LumiPluginThemePack
         product: PluginThemePack
+        platforms: [macOS]
       - package: LumiPluginPluginManager
         product: PluginPluginManager
+        platforms: [macOS]
+      - package: Sparkle
+        product: Sparkle
+        platforms: [macOS]
     info:
       path: Pigeon/Info.plist
       properties:
         CFBundleDisplayName: Pigeon
-        CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "1"
+        # 必须引用构建设置：写死会让 CI 的 MARKETING_VERSION/CURRENT_PROJECT_VERSION
+        # 覆盖失效，DMG 内 App 与 Sparkle appcast 版本停留在旧值。
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: "© 2026 CofficLab"
         ITSAppUsesNonExemptEncryption: false
+        # Sparkle：更新源为最新 GitHub Release 的 appcast，EdDSA 公钥与
+        # CI 中 SPARKLE_PRIVATE_KEY_PIGEON 私钥配对。
+        SUFeedURL: https://github.com/CofficLab/Pigeon/releases/latest/download/appcast.xml
+        SUPublicEDKey: "8PckCa0LgCDHlfBxuSyY1eHG5ZC8+s4ghD96S26cW1w="
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: true
+        SUEnableInstallerLauncherService: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
@@ -101,8 +131,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.coffic.pigeon
-        MARKETING_VERSION: "0.1.2"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "0.3.1"
+        CURRENT_PROJECT_VERSION: "6"
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
