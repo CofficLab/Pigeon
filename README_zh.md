@@ -55,6 +55,10 @@ swift test --package-path packages/MailKit
 swift test --package-path packages/PigeonKit
 ```
 
+## 发布
+
+每次推送到 `main` 都会触发 CI（包测试 + 无签名 macOS/iOS 构建）。检查通过后，CI 会自动递增 `project.yml` 中的版本号并提交、创建 `vX.Y.Z` 标签，并用自动生成的 changelog 发布 GitHub Release。推送到 `pre` 分支则产生类似 `p0.2.0(3)` 的预发布标签。
+
 ## 架构
 
 ```

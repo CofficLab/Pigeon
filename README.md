@@ -55,6 +55,10 @@ swift test --package-path packages/MailKit
 swift test --package-path packages/PigeonKit
 ```
 
+## Releases
+
+Every push to `main` runs CI (package tests and an unsigned macOS/iOS build). When it passes, CI bumps the version in `project.yml`, commits the change, creates a `vX.Y.Z` tag, and publishes a GitHub Release with an auto-generated changelog. Pushes to a `pre` branch produce prerelease tags such as `p0.2.0(3)`.
+
 ## Architecture
 
 ```

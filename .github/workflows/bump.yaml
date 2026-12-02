@@ -1,0 +1,143 @@
+name: Bump
+
+on:
+  push:
+    branches:
+      - pre
+      - main
+
+permissions:
+  contents: write
+
+env:
+  PROJECT: Pigeon.xcodeproj
+  PACKAGE_DIRS: packages/MailKit packages/PigeonKit
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        run: xcodegen generate
+
+      - name: 验证 Swift 包测试
+        run: |
+          for dir in $PACKAGE_DIRS; do
+            echo "==> swift test ($dir)"
+            swift test --package-path "$dir"
+          done
+
+      - name: 验证 macOS / iOS 构建（无签名）
+        run: |
+          xcodebuild \
+            -project "$PROJECT" \
+            -scheme Pigeon \
+            -destination 'platform=macOS' \
+            -derivedDataPath .build/dd \
+            build \
+            CODE_SIGNING_ALLOWED=NO
+
+  bump:
+    needs: verify
+    if: github.ref == 'refs/heads/pre' || github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Calculate Next Version
+        id: version
+        run: |
+          chmod +x .github/scripts/bump-version.sh
+          chmod +x .github/scripts/calculate-version.sh
+
+          LAST_TAG=$(git describe --tags --match "v*" --abbrev=0 2>/dev/null || echo "v0.0.0")
+          LAST_TAG="${LAST_TAG#v}"
+
+          NEW_VERSION=$(.github/scripts/calculate-version.sh)
+          echo "new_version=$NEW_VERSION" >> $GITHUB_ENV
+          echo "prev_version=$LAST_TAG" >> $GITHUB_ENV
+          echo "New Version: $NEW_VERSION"
+
+      - name: Update Project Version
+        run: |
+          sed -i '' "s/MARKETING_VERSION: \"[^\"]*\"/MARKETING_VERSION: \"${{ env.new_version }}\"/" project.yml
+          sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = ${{ env.new_version }};/" "${{ env.PROJECT }}/project.pbxproj"
+
+      - name: 更新构建号
+        run: |
+          CURRENT_BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed 's/.*CURRENT_PROJECT_VERSION: *"\([0-9]*\)".*/\1/' | xargs)
+          NEW_BUILD=$((CURRENT_BUILD + 1))
+          echo "build_number=$NEW_BUILD" >> $GITHUB_ENV
+
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"[0-9]*\"/CURRENT_PROJECT_VERSION: \"$NEW_BUILD\"/" project.yml
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $NEW_BUILD;/" "${{ env.PROJECT }}/project.pbxproj"
+
+      - name: 生成标签（pre 分支）
+        if: github.ref == 'refs/heads/pre'
+        run: |
+          echo "tag=p${{ env.new_version }}(${{ env.build_number }})" >> $GITHUB_ENV
+
+      - name: 生成标签（main 分支）
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "tag=v${{ env.new_version }}" >> $GITHUB_ENV
+
+      - name: 打标签并推送到仓库
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: "ci: bump to ${{ env.new_version }}"
+          commit_user_name: GitHub Action
+          tagging_message: ${{ env.tag }}
+          push_options: "--tags"
+          branch: ${{ github.ref_name }}
+
+      - name: 输出最终摘要
+        if: always()
+        run: |
+          echo "## ✅ 版本 Bump 完成" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| 项目 | 详情 |" >> $GITHUB_STEP_SUMMARY
+          echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| **版本变化** | \`${{ env.prev_version }}\` → \`${{ env.new_version }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **构建号** | \`${{ env.build_number }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Git 标签** | \`${{ env.tag }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **分支** | \`${{ github.ref_name }}\` |" >> $GITHUB_STEP_SUMMARY
+
+  rebase:
+    if: github.ref == 'refs/heads/main'
+    needs:
+      - bump
+    runs-on: ubuntu-latest
+    concurrency:
+      group: sync-pre
+      cancel-in-progress: false
+    steps:
+      - name: 拉取 main 分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 检查 pre 分支是否存在
+        id: check_pre
+        run: |
+          if git ls-remote --heads origin pre | grep -q refs/heads/pre; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+      - name: 同步 pre 分支
+        if: steps.check_pre.outputs.exists == 'true'
+        run: |
+          git checkout -B pre origin/pre
+          git merge --no-edit origin/main
+          git push origin pre
