@@ -21,8 +21,12 @@ import WorkbenchRootView
 enum PigeonAssembly {
     static let environment = MailEnvironment()
 
+    static let updates = UpdateController()
+
     static let bootstrapper = KernelBootstrapper(
-        manifest: PigeonHostManifest.manifest(environment: environment)
+        manifest: PigeonHostManifest.manifest(environment: environment) {
+            PigeonAssembly.updates.checkForUpdates()
+        }
     )
 }
 
@@ -40,7 +44,10 @@ enum PigeonHostManifest {
     nonisolated static let legalPrivacyPolicy = "https://coffic.cn/privacy"
     nonisolated static let legalTermsOfService = "https://coffic.cn/terms"
 
-    static func manifest(environment: MailEnvironment) -> HostManifest {
+    static func manifest(
+        environment: MailEnvironment,
+        checkForUpdates: (@MainActor @Sendable () -> Void)? = nil
+    ) -> HostManifest {
         let identity = HostIdentity(
             appName: "Pigeon",
             loggerSubsystem: "com.coffic.pigeon.app",
@@ -66,7 +73,10 @@ enum PigeonHostManifest {
                     comment: "Fallback shown when the mail workspace is unavailable"
                 )
             ),
-            features: HostFeatures(quitsWhenLastWindowClosed: true)
+            features: HostFeatures(
+                checkForUpdates: checkForUpdates,
+                quitsWhenLastWindowClosed: true
+            )
         )
     }
 

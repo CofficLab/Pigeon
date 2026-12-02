@@ -26,6 +26,16 @@
 	<string>public.app-category.productivity</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 CofficLab</string>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/CofficLab/Pigeon/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>8PckCa0LgCDHlfBxuSyY1eHG5ZC8+s4ghD96S26cW1w=</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

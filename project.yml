@@ -42,6 +42,10 @@ packages:
   LumiPluginPluginManager:
     url: https://github.com/lumi-softworks/LumiPluginPluginManager.git
     from: 1.8.0
+  # GitHub 分发 + Sparkle 自动更新（与 Lumi / 兄弟 App 同一套发布体系）。
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.10.1
 
 settings:
   base:
@@ -98,6 +102,9 @@ targets:
       - package: LumiPluginPluginManager
         product: PluginPluginManager
         platforms: [macOS]
+      - package: Sparkle
+        product: Sparkle
+        platforms: [macOS]
     info:
       path: Pigeon/Info.plist
       properties:
@@ -107,6 +114,13 @@ targets:
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: "© 2026 CofficLab"
         ITSAppUsesNonExemptEncryption: false
+        # Sparkle：更新源为最新 GitHub Release 的 appcast，EdDSA 公钥与
+        # CI 中 SPARKLE_PRIVATE_KEY_PIGEON 私钥配对。
+        SUFeedURL: https://github.com/CofficLab/Pigeon/releases/latest/download/appcast.xml
+        SUPublicEDKey: "8PckCa0LgCDHlfBxuSyY1eHG5ZC8+s4ghD96S26cW1w="
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: true
+        SUEnableInstallerLauncherService: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
