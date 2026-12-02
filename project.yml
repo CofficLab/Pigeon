@@ -60,30 +60,44 @@ targets:
         product: PigeonKit
       - package: MailKit
         product: MailKit
+      # 内核壳与共享插件只服务 macOS 宿主；iOS 壳尚未迁移，不链接这些依赖，
+      # 避免为 iOS 编译仅 macOS 可用的模块。
       - package: LumiFactory
         product: LumiFactory
+        platforms: [macOS]
       - package: LumiKernel
         product: KernelCore
+        platforms: [macOS]
       - package: LumiProviders
         product: ProviderContentView
+        platforms: [macOS]
       - package: LumiProviders
         product: ProviderToolbar
+        platforms: [macOS]
       - package: LumiProviders
         product: ProviderUninstall
+        platforms: [macOS]
       - package: LumiSettings
         product: ProviderSettingView
+        platforms: [macOS]
       - package: LumiPluginRootView
         product: WorkbenchRootView
+        platforms: [macOS]
       - package: LumiPluginSettingView
         product: PluginSettingView
+        platforms: [macOS]
       - package: LumiPluginSettingGeneral
         product: PluginSettingGeneral
+        platforms: [macOS]
       - package: LumiPluginAbout
         product: PluginAbout
+        platforms: [macOS]
       - package: LumiPluginThemePack
         product: PluginThemePack
+        platforms: [macOS]
       - package: LumiPluginPluginManager
         product: PluginPluginManager
+        platforms: [macOS]
     info:
       path: Pigeon/Info.plist
       properties:
