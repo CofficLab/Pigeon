@@ -35,15 +35,3 @@ public final class MailEnvironment: @unchecked Sendable {
         return base.appendingPathComponent("Pigeon", isDirectory: true)
     }
 }
-
-public extension MailWorkspaceView {
-    /// 用装配根构造 macOS 三栏工作区。
-    init(environment: MailEnvironment) {
-        self.init(
-            sessionManager: environment.sessionManager,
-            cache: environment.cacheService,
-            accountStore: environment.accountStore,
-            dataDirectory: environment.dataDirectory
-        )
-    }
-}

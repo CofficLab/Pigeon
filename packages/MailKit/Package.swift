@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
@@ -39,5 +39,8 @@ let package = Package(
             dependencies: ["MailKit", "MailCore2"],
             path: "Tests"
         )
-    ]
+    ],
+    // 与 PigeonKit / Lumi 依赖图保持一致：根包 tools-version ≥ 6.0 时才允许
+    // LumiProviders ↔ LumiKitTestSupport 的循环依赖统一解析。语言模式保持 v5 以免引入并发检查。
+    swiftLanguageModes: [.v5]
 )

@@ -4,63 +4,23 @@ import MailKit
 
 /// 邮件工作区：三栏布局（文件夹树 / 邮件列表 / 阅读窗格）。
 ///
+/// 工具栏由宿主内核提供（共享 44pt 工具栏 + 设置齿轮），本视图只承载
+/// 内容区；ViewModel 由 `MailWorkspaceController` 持有并与工具栏共享。
 /// 布局自顶向下，空账户/空文件夹/离线均有可见空态。
 public struct MailWorkspaceView: View {
     @LumiTheme private var theme: any LumiUITheme
 
-    @StateObject private var viewModel: MailWorkspaceViewModel
+    @ObservedObject private var viewModel: MailWorkspaceViewModel
     @State private var selectedFolderPath: String?
     @State private var searchQuery = ""
     @State private var isSearching = false
 
-    private let sessionManager: MailSessionManager
-    private let cache: MailCacheService
-
-    public init(
-        sessionManager: MailSessionManager,
-        cache: MailCacheService,
-        accountStore: MailAccountStore,
-        dataDirectory: URL
-    ) {
-        self.sessionManager = sessionManager
-        self.cache = cache
-        self._viewModel = StateObject(
-            wrappedValue: MailWorkspaceViewModel(
-                sessionManager: sessionManager,
-                cache: cache,
-                accountStore: accountStore,
-                dataDirectory: dataDirectory
-            )
-        )
+    init(viewModel: MailWorkspaceViewModel) {
+        self._viewModel = ObservedObject(wrappedValue: viewModel)
     }
 
     public var body: some View {
         VStack(spacing: 0) {
-            #if os(macOS)
-            MailWorkspaceToolbar(
-                centerTitle: toolbarTitle,
-                isSyncing: viewModel.isSyncing,
-                canReply: viewModel.selectedDetail != nil,
-                canForward: viewModel.selectedDetail != nil,
-                onRefresh: {
-                    Task { await viewModel.refresh() }
-                },
-                onReply: {
-                    if let detail = viewModel.selectedDetail {
-                        viewModel.openComposer(mode: .reply, detail: detail)
-                    }
-                },
-                onForward: {
-                    if let detail = viewModel.selectedDetail {
-                        viewModel.openComposer(mode: .forward, detail: detail)
-                    }
-                },
-                onCompose: {
-                    viewModel.openComposer(mode: .new)
-                }
-            )
-            #endif
-            Divider()
             errorBanner
             if viewModel.accounts.isEmpty {
                 noAccountsView
@@ -124,13 +84,6 @@ public struct MailWorkspaceView: View {
                 onClose: { viewModel.dismissComposer() }
             )
         }
-    }
-
-    // MARK: - 工具栏
-
-    private var toolbarTitle: String {
-        viewModel.folders.first(where: { $0.path == viewModel.selectedFolder })?.name
-            ?? "Pigeon"
     }
 
     // MARK: - 错误条
