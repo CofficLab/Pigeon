@@ -100,27 +100,39 @@ on run argv
   set appName to item 2 of argv
   tell application "Finder"
     tell disk volumeName
-      open
-      delay 1
-      set containerWindow to container window
-      set current view of containerWindow to icon view
-      set toolbar visible of containerWindow to false
-      set statusbar visible of containerWindow to false
-      set sidebar width of containerWindow to 0
-      set bounds of containerWindow to {120, 120, 840, 660}
-      set iconViewOptions to icon view options of containerWindow
-      set icon size of iconViewOptions to 112
-      set text size of iconViewOptions to 12
-      set arrangement of iconViewOptions to not arranged
-      set background picture of iconViewOptions to file ".background:background.png"
-      set position of item (appName & ".app") to {220, 300}
-      set position of item "Applications" to {500, 300}
-      close containerWindow
-      open
-      delay 1
-      set bounds of containerWindow to {120, 120, 840, 660}
-      close containerWindow
-      delay 1
+      -- Finder may keep a reference to the previous window after close/open
+      -- (seen on GitHub runners: "Can't set Finder window id …"). Always
+      -- re-resolve `container window` and retry the whole layout.
+      repeat with attempt from 1 to 3
+        try
+          open
+          delay 2
+          set containerWindow to container window
+          set current view of containerWindow to icon view
+          set toolbar visible of containerWindow to false
+          set statusbar visible of containerWindow to false
+          set sidebar width of containerWindow to 0
+          set bounds of containerWindow to {120, 120, 840, 660}
+          set iconViewOptions to icon view options of containerWindow
+          set icon size of iconViewOptions to 112
+          set text size of iconViewOptions to 12
+          set arrangement of iconViewOptions to not arranged
+          set background picture of iconViewOptions to file ".background:background.png"
+          set position of item (appName & ".app") to {220, 300}
+          set position of item "Applications" to {500, 300}
+          close containerWindow
+          open
+          delay 2
+          set bounds of container window to {120, 120, 840, 660}
+          close container window
+          delay 2
+          return
+        on error errMsg number errNum
+          -- -128 is a user cancel; never retry that.
+          if errNum is -128 or attempt is 3 then error errMsg number errNum
+          delay 2
+        end try
+      end repeat
     end tell
   end tell
 end run
