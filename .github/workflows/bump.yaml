@@ -75,7 +75,7 @@ jobs:
 
       - name: 更新构建号
         run: |
-          CURRENT_BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed 's/.*CURRENT_PROJECT_VERSION: *"\([0-9]*\)".*/\1/' | xargs)
+          CURRENT_BUILD=$(grep -m1 -E '^[[:space:]]*CURRENT_PROJECT_VERSION:' project.yml | sed 's/.*CURRENT_PROJECT_VERSION: *"\([0-9]*\)".*/\1/' | xargs)
           NEW_BUILD=$((CURRENT_BUILD + 1))
           echo "build_number=$NEW_BUILD" >> $GITHUB_ENV
 

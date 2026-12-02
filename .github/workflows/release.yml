@@ -48,7 +48,7 @@ jobs:
             echo "::error::Cannot resolve a semantic version from tag: $tag"
             exit 1
           }
-          build="$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed 's/.*CURRENT_PROJECT_VERSION: *"\([0-9]*\)".*/\1/' | xargs)"
+          build="$(grep -m1 -E '^[[:space:]]*CURRENT_PROJECT_VERSION:' project.yml | sed 's/.*CURRENT_PROJECT_VERSION: *"\([0-9]*\)".*/\1/' | xargs)"
           previous_tag="$(git describe --tags --abbrev=0 "${tag}^" 2>/dev/null || true)"
           if [[ "$tag" == p* ]]; then is_prerelease=true; else is_prerelease=false; fi
           {
