@@ -11,6 +11,8 @@ struct PigeonMacApp: App {
             MailWorkspaceView(environment: environment)
                 .frame(minWidth: 900, minHeight: 560)
         }
+        .windowStyle(.hiddenTitleBar)
+        .windowToolbarStyle(.unified(showsTitle: false))
         .defaultSize(width: 1180, height: 720)
 
         Settings {
@@ -21,9 +23,12 @@ struct PigeonMacApp: App {
                     cacheService: environment.cacheService
                 )
                 .padding(20)
+                // 隐藏标题栏后红绿灯悬浮于左上角，内容整体下移避让。
+                .padding(.top, 16)
             }
             .frame(width: 560, height: 640)
         }
+        .windowStyle(.hiddenTitleBar)
     }
 }
 #else

@@ -71,22 +71,18 @@ struct MailComposeView: View {
     // MARK: - 头部
 
     private var header: some View {
-        HStack(spacing: 8) {
-            Text(title)
-                .font(.appTitle)
-                .foregroundColor(theme.textPrimary)
-            Spacer()
-            if let savedAt = viewModel.draftSavedAt {
-                Text(String(format: pluginLocalization.string("Draft saved at %@"), savedAt.formatted(date: .omitted, time: .shortened)))
-                    .font(.appCaption)
-                    .foregroundColor(theme.textTertiary)
-            }
-            AppButton("关闭", style: .secondary, size: .small) {
-                onClose()
+        AppSheetHeader(title, systemImage: headerIcon, horizontalPadding: 16) {
+            HStack(spacing: 8) {
+                if let savedAt = viewModel.draftSavedAt {
+                    Text(String(format: pluginLocalization.string("Draft saved at %@"), savedAt.formatted(date: .omitted, time: .shortened)))
+                        .font(.appCaption)
+                        .foregroundColor(theme.textTertiary)
+                }
+                AppButton("关闭", style: .secondary, size: .small) {
+                    onClose()
+                }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
     }
 
     private var title: String {
@@ -94,6 +90,14 @@ struct MailComposeView: View {
         case .new: return "写邮件"
         case .reply: return "回复"
         case .forward: return "转发"
+        }
+    }
+
+    private var headerIcon: String {
+        switch viewModel.mode {
+        case .new: return "square.and.pencil"
+        case .reply: return "arrowshape.turn.up.left"
+        case .forward: return "arrowshape.turn.up.right"
         }
     }
 

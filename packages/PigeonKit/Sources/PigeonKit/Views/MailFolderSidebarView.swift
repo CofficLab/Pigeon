@@ -118,36 +118,24 @@ public struct MailFolderSidebarView: View {
 
     private func folderRow(_ folder: MailFolder) -> some View {
         let isSelected = selectedFolderPath == folder.path
-        return HStack(spacing: 8) {
-            Image(systemName: folderIcon(folder.kind))
-                .font(.appCaption)
-                .foregroundColor(isSelected ? theme.primary : theme.textSecondary)
-                .frame(width: 20)
-            Text(folder.name)
-                .font(.appBody)
-                .foregroundColor(isSelected ? theme.textPrimary : theme.textSecondary)
-                .lineLimit(1)
-            Spacer()
+        return AppSidebarRow(
+            title: folder.name,
+            systemImage: folderIcon(folder.kind),
+            leadingColor: isSelected ? theme.primary : theme.textSecondary,
+            isSelected: isSelected
+        ) {
+            onSelectFolder(folder)
+        } trailing: {
             if let unread = unreadCounts[folder.path], unread > 0 {
                 Text("\(unread)")
-                    .font(.appCaption)
-                    .foregroundColor(theme.primary)
-                    .padding(.horizontal, 6)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(theme.primary)
+                    .padding(.horizontal, 5)
                     .padding(.vertical, 1)
                     .background(
                         Capsule().fill(theme.primary.opacity(0.12))
                     )
             }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .contentShape(Rectangle())
-        .background(
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(isSelected ? theme.primary.opacity(0.10) : .clear)
-        )
-        .onTapGesture {
-            onSelectFolder(folder)
         }
     }
 

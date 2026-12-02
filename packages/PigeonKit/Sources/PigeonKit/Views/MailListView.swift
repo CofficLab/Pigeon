@@ -92,26 +92,12 @@ public struct MailListView: View {
     }
 
     private var searchBar: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .font(.appCaption)
-                .foregroundColor(theme.textTertiary)
-            TextField(pluginLocalization.string("Search mail"), text: $searchQuery)
-                .textFieldStyle(.plain)
-                .font(.appBody)
-            if !searchQuery.isEmpty {
-                Button {
-                    searchQuery = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.appCaption)
-                        .foregroundColor(theme.textTertiary)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        AppSearchBar(
+            text: $searchQuery,
+            localizedPlaceholder: pluginLocalization.string("Search mail")
+        )
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
     }
 
     private func row(_ message: MailCacheItem.Summary) -> some View {

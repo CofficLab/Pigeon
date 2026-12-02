@@ -39,10 +39,21 @@ public struct MailMobileRootView: View {
                 .toolbar {
                     ToolbarItem(placement: .automatic) {
                         Button {
+                            viewModel.openComposer(mode: .new)
+                        } label: {
+                            Image(systemName: "square.and.pencil")
+                        }
+                        .accessibilityLabel("写邮件")
+                        .accessibilityIdentifier("pigeon.navigation-bar.compose")
+                    }
+                    ToolbarItem(placement: .automatic) {
+                        Button {
                             isSettingsPresented = true
                         } label: {
-                            Image(systemName: "person.crop.circle")
+                            Image(systemName: "gearshape")
                         }
+                        .accessibilityLabel("设置")
+                        .accessibilityIdentifier("pigeon.navigation-bar.settings")
                     }
                 }
         }
