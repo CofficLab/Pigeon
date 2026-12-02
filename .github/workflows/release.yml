@@ -11,12 +11,15 @@ permissions:
   contents: write
 
 env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  SCHEME: Pigeon
+  APP_NAME: Pigeon
+  REPO_LINK: https://github.com/CofficLab/Pigeon
 
 jobs:
   release:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,43 +27,139 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.workflow_run.head_branch }}
 
-      - name: 获取最新 tag
-        id: get_tag
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Show toolchain
         run: |
-          tag=$(git describe --tags --abbrev=0)
-          echo "TAG=$tag" >> $GITHUB_ENV
-          if [[ $tag == p* ]]; then
-            echo "IS_PRERELEASE=true" >> $GITHUB_ENV
-            is_prerelease="true"
-          else
-            echo "IS_PRERELEASE=false" >> $GITHUB_ENV
-            is_prerelease="false"
-          fi
+          swift --version
+          xcodebuild -version
 
-          echo "## 🏷️ 版本标签信息" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- **Tag**: \`$tag\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Is Prerelease**: \`$is_prerelease\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Branch**: \`${{ github.event.workflow_run.head_branch }}\`" >> $GITHUB_STEP_SUMMARY
-
-      - name: Generate Changelog
+      - name: Resolve tag and version
         run: |
-          CURRENT_TAG=${{ env.TAG }}
-          PREVIOUS_TAG=$(git describe --tags --abbrev=0 ${CURRENT_TAG}^ 2>/dev/null || echo "")
-          if [ -z "$PREVIOUS_TAG" ]; then
-            NOTES="## Release $CURRENT_TAG\n\nInitial release"
-          else
-            NOTES="## Release $CURRENT_TAG\n\n### Changes since $PREVIOUS_TAG\n"
-            CHANGELOG=$(git log ${PREVIOUS_TAG}..${CURRENT_TAG} --no-merges --pretty=format:'%s' | sort | uniq | sed 's/^/- /')
-            NOTES="$NOTES\n$CHANGELOG"
-          fi
-          echo -e "$NOTES" > changelog.md
-          echo "### 📋 Release Notes" >> $GITHUB_STEP_SUMMARY
-          echo -e "$NOTES" >> $GITHUB_STEP_SUMMARY
+          set -euo pipefail
+          tag="$(git describe --tags --abbrev=0)"
+          version="${tag#v}"
+          version="${version#p}"
+          version="${version%%(*}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error::Cannot resolve a semantic version from tag: $tag"
+            exit 1
+          }
+          build="$(grep -m1 'CURRENT_PROJECT_VERSION' project.yml | sed 's/.*CURRENT_PROJECT_VERSION: *"\([0-9]*\)".*/\1/' | xargs)"
+          previous_tag="$(git describe --tags --abbrev=0 "${tag}^" 2>/dev/null || true)"
+          if [[ "$tag" == p* ]]; then is_prerelease=true; else is_prerelease=false; fi
+          {
+            echo "TAG=${tag}"
+            echo "VERSION=${version}"
+            echo "BUILD_NUMBER=${build}"
+            echo "PREVIOUS_TAG=${previous_tag}"
+            echo "IS_PRERELEASE=${is_prerelease}"
+          } >> "$GITHUB_ENV"
+          echo "Releasing ${tag} (version ${version}, build ${build})"
 
-      - name: 发布 Release
+      - name: Setup macOS signing
+        id: signing
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          BUILD_CERTIFICATE_P12_PASSWORD: ${{ secrets.BUILD_CERTIFICATE_P12_PASSWORD }}
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_KEY_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ISSUER_ID }}
+        run: |
+          chmod +x .github/scripts/setup-macos-signing.sh
+          source .github/scripts/setup-macos-signing.sh
+          echo "signing_identity=${SIGNING_IDENTITY}" >> "$GITHUB_OUTPUT"
+          echo "api_key_path=${API_KEY_PATH}" >> "$GITHUB_OUTPUT"
+
+      - name: Build app (Release, universal, unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Pigeon.xcodeproj \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination 'platform=macOS' \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            MARKETING_VERSION="${VERSION}" \
+            CURRENT_PROJECT_VERSION="${BUILD_NUMBER}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            -derivedDataPath build/DerivedData \
+            build
+
+      - name: Codesign app
+        run: |
+          set -euo pipefail
+          app="build/DerivedData/Build/Products/Release/${APP_NAME}.app"
+          [[ -d "$app" ]] || { echo "::error::Built app not found at $app"; exit 1; }
+          archs="$(lipo -archs "$app/Contents/MacOS/${APP_NAME}" | xargs)"
+          [[ "$archs" == "x86_64 arm64" || "$archs" == "arm64 x86_64" ]] || {
+            echo "::error::Expected a universal binary, got: $archs"
+            exit 1
+          }
+          chmod +x .github/scripts/sign_app.sh
+          .github/scripts/sign_app.sh "$app" "${{ steps.signing.outputs.signing_identity }}"
+
+      - name: Create DMG
+        run: |
+          set -euo pipefail
+          chmod +x .github/scripts/create-dmg.sh
+          .github/scripts/create-dmg.sh \
+            "build/DerivedData/Build/Products/Release/${APP_NAME}.app" \
+            "dist/${APP_NAME}-${VERSION}.dmg" \
+            "${APP_NAME}"
+
+      - name: Sign disk image
+        run: |
+          set -euo pipefail
+          dmg="dist/${APP_NAME}-${VERSION}.dmg"
+          codesign --force --timestamp --sign "${{ steps.signing.outputs.signing_identity }}" "$dmg"
+          codesign --verify --verbose=2 "$dmg"
+
+      - name: Notarize DMG
+        run: |
+          set -euo pipefail
+          dmg="dist/${APP_NAME}-${VERSION}.dmg"
+          xcrun notarytool submit "$dmg" \
+            --key "${{ steps.signing.outputs.api_key_path }}" \
+            --key-id "${{ secrets.APP_STORE_CONNECT_KEY_ID }}" \
+            --issuer "${{ secrets.APP_STORE_CONNECT_KEY_ISSUER_ID }}" \
+            --wait --timeout 15m
+          xcrun stapler staple "$dmg"
+
+      - name: Validate notarization
+        run: xcrun stapler validate "dist/${APP_NAME}-${VERSION}.dmg"
+
+      - name: Generate changelog
+        run: |
+          set -euo pipefail
+          if [[ -z "${PREVIOUS_TAG:-}" ]]; then
+            printf '## Release %s\n\nInitial downloadable release.\n' "${VERSION}" > changelog.md
+          else
+            changes="$(git log "${PREVIOUS_TAG}..${TAG}" --no-merges --pretty=format:'- %s' \
+              | grep -Ev '^- (ci|chore|build|style|test)(\(|:)' \
+              | sort -u | head -20 || true)"
+            [[ -n "$changes" ]] || changes="- Maintenance and stability improvements"
+            printf '## Release %s\n\n### Changes since %s\n\n%s\n' \
+              "${VERSION}" "${PREVIOUS_TAG}" "$changes" > changelog.md
+          fi
+          cat changelog.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
           prerelease: ${{ env.IS_PRERELEASE }}
           body_path: changelog.md
+          files: dist/${{ env.APP_NAME }}-${{ env.VERSION }}.dmg
+
+      - name: Clean signing credentials
+        if: always()
+        run: |
+          security delete-keychain "${RUNNER_TEMP}/app-signing.keychain-db" 2>/dev/null || true
+          rm -f "${RUNNER_TEMP}/build_certificate.p12" \
+            "$HOME/private_keys/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8" || true
